@@ -1,0 +1,41 @@
+[project]
+name = "cognitiva-backend"
+version = "0.1.0"
+description = "Cognitiva FastAPI backend"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "langgraph",
+  "langchain-openai",
+  "langchain-groq",
+  "langchain-ollama",
+  "mcp",
+  "pydantic",
+  "python-multipart",
+  "python-dotenv",
+  "markdown",
+  "httpx",
+  "weasyprint",
+]
+
+[project.scripts]
+demo = "cognitiva.services.langgraph.graph:main"
+
+[tool.uv]
+package = true
+dev-dependencies = [
+  "pytest",
+  "pytest-mock",
+  "pytest-asyncio",
+  "httpx",
+  "pyproject-runner",
+  "mkdocs-material",
+  "mkdocstrings[python]",
+  "pymdown-extensions",
+]
+
+[tool.pyproject-runner.tasks]
+dev = { cmd = "uvicorn app.main:app --reload --app-dir src", help = "Start the FastAPI dev server." }
+test = { cmd = "pytest", help = "Run backend unit tests." }
+demo = { cmd = "source .env && python -m cognitiva.services.langgraph.graph", help = "Run LangGraph research demo.", env-file = ".env" }

@@ -1,0 +1,45 @@
+{
+  "servers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "enabled": true,
+      "description": "Web content fetching and retrieval"
+    },
+    "filesystem": {
+      "command": "uvx",
+      "args": ["mcp-server-filesystem", "${OUTPUTS_DIR}"],
+      "enabled": false,
+      "description": "Filesystem operations (read/write files)"
+    },
+    "sqlite": {
+      "command": "uvx",
+      "args": ["mcp-server-sqlite"],
+      "enabled": false,
+      "description": "SQLite database operations"
+    },
+    "brave-search": {
+      "command": "uvx",
+      "args": ["mcp-server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": ""
+      },
+      "enabled": false,
+      "description": "Brave search engine API"
+    },
+    "github": {
+      "command": "uvx",
+      "args": ["mcp-server-github"],
+      "env": {
+        "GITHUB_TOKEN": ""
+      },
+      "enabled": false,
+      "description": "GitHub API access (repos, issues, PRs)"
+    }
+  },
+  "settings": {
+    "auto_connect": true,
+    "fallback_to_custom_tools": true,
+    "tool_timeout_seconds": 30
+  }
+}

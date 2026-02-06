@@ -1,0 +1,6 @@
+# Cognitiva Documentation Dependencies
+# Install with: pip install -r requirements-docs.txt
+
+mkdocs-material>=9.0.0
+mkdocstrings[python]>=1.0.0
+pymdown-extensions>=10.0.0

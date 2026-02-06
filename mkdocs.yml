@@ -1,0 +1,88 @@
+site_name: Cognitiva Documentation
+site_description: LangGraph + MCP backend with Next.js frontend for AI-powered research and publishing
+site_author: Cognitiva Team
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: true
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Backend:
+      - Overview: backend/overview.md
+      - Setup: backend/setup.md
+      - Architecture: backend/architecture.md
+      - API Reference: backend/api.md
+      - Services:
+          - LangGraph Service: backend/services/langgraph.md
+          - Email Service: backend/services/email.md
+          - Publish Service: backend/services/publish.md
+          - MCP Integration:
+              - Overview: backend/services/mcp/overview.md
+              - Setup: backend/services/mcp/setup.md
+              - Configuration: backend/services/mcp/configuration.md
+              - API Reference: backend/services/mcp/api.md
+              - LangGraph Integration: backend/services/mcp/integration.md
+      - Testing: backend/testing.md
+      - Deployment: backend/deployment.md
+  - Frontend:
+      - Overview: frontend/overview.md
+  - Contributing: contributing.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yourusername/cognitiva
