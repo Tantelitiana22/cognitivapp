@@ -39,12 +39,12 @@ If you experience unacceptable behavior, contact the project maintainers.
 1. **Fork the repository** on GitHub
 2. **Clone your fork:**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/cognitiva.git
-   cd cognitiva
+   git clone https://github.com/YOUR_USERNAME/cognitivapp.git
+   cd cognitivapp
    ```
 3. **Add upstream remote:**
    ```bash
-   git remote add upstream https://github.com/ORIGINAL_OWNER/cognitiva.git
+   git remote add upstream https://github.com/Tantelitiana22/cognitivapp.git
    ```
 
 ### Setup Development Environment
